@@ -2,7 +2,10 @@
 
 A skill-driven multi-agent system for Titanic survival prediction. This assignment demonstrates responsible end-to-end data science rather than chasing an inflated accuracy score.
 
-**Author:** Arti Ramesh Nalawade
+**Author**:
+
+**Student Name:** Arti Ramesh Nalawade
+**Student Id:** 020757113
 
 **Video:** 
 
