@@ -1,0 +1,33 @@
+{
+  "holdout_open_count": 1,
+  "metrics": [
+    {
+      "model": "dummy",
+      "accuracy": 0.6145251396648045,
+      "balanced_accuracy": 0.5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.5
+    },
+    {
+      "model": "selected:rf_depth8",
+      "accuracy": 0.8044692737430168,
+      "balanced_accuracy": 0.7895915678524374,
+      "precision": 0.7575757575757576,
+      "recall": 0.7246376811594203,
+      "f1": 0.7407407407407407,
+      "roc_auc": 0.8435441370223979
+    }
+  ],
+  "confusion_matrix": [
+    [
+      94,
+      16
+    ],
+    [
+      19,
+      50
+    ]
+  ]
+}

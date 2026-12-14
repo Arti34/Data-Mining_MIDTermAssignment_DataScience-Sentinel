@@ -1,0 +1,48 @@
+{
+  "frozen": true,
+  "winner": "rf_depth8",
+  "criterion": "balanced_accuracy",
+  "threshold": 0.5,
+  "candidate_names": [
+    "dummy",
+    "logistic_C0.1",
+    "logistic_C1.0",
+    "logistic_C10.0",
+    "rf_depth4",
+    "rf_depth8",
+    "rf_depthNone"
+  ],
+  "fold_checks": [
+    {
+      "row_overlap": 0,
+      "group_overlap": 0,
+      "train_positive_rate": 0.38421052631578945,
+      "validation_positive_rate": 0.38028169014084506
+    },
+    {
+      "row_overlap": 0,
+      "group_overlap": 0,
+      "train_positive_rate": 0.3824561403508772,
+      "validation_positive_rate": 0.3873239436619718
+    },
+    {
+      "row_overlap": 0,
+      "group_overlap": 0,
+      "train_positive_rate": 0.38421052631578945,
+      "validation_positive_rate": 0.38028169014084506
+    },
+    {
+      "row_overlap": 0,
+      "group_overlap": 0,
+      "train_positive_rate": 0.3824561403508772,
+      "validation_positive_rate": 0.3873239436619718
+    },
+    {
+      "row_overlap": 0,
+      "group_overlap": 0,
+      "train_positive_rate": 0.38380281690140844,
+      "validation_positive_rate": 0.3819444444444444
+    }
+  ],
+  "cv_results_sha256": "61604f6d60c7543b969c53231dafafa5f967931bedf23c8f6d78e6ce70eb52f1"
+}

@@ -1,0 +1,20 @@
+{
+  "decision": "GO",
+  "checks": {
+    "rows_disjoint": true,
+    "groups_disjoint": true,
+    "stratification": true,
+    "cv_groups_disjoint": true,
+    "cv_stratification": true,
+    "all_cv_folds": true,
+    "baseline": true,
+    "pipeline": true,
+    "allowlist": true,
+    "holdout_unopened": true,
+    "model_frozen": true,
+    "cv_artifact_unchanged": true,
+    "reject_Survived": true,
+    "reject_Alive": true,
+    "reject_unknown_proxy": true
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "target": "Survived",
+  "seed": 42,
+  "primary_metric": "balanced_accuracy",
+  "holdout_folds": 5,
+  "cv_folds": 5,
+  "threshold": 0.5,
+  "numeric": [
+    "Age",
+    "SibSp",
+    "Parch",
+    "Fare",
+    "FamilySize",
+    "IsAlone"
+  ],
+  "categorical": [
+    "Pclass",
+    "Sex",
+    "Embarked"
+  ],
+  "forbidden": [
+    "Survived",
+    "Alive",
+    "PassengerId",
+    "Name",
+    "Ticket",
+    "Cabin",
+    "Boat",
+    "Body",
+    "Home.dest"
+  ]
+}

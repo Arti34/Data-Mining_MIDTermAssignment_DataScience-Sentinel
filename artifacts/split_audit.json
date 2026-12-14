@@ -1,0 +1,10 @@
+{
+  "development_rows": 712,
+  "holdout_rows": 179,
+  "development_positive_rate": 0.38342696629213485,
+  "holdout_positive_rate": 0.3854748603351955,
+  "row_overlap": 0,
+  "group_overlap": 0,
+  "development_groups": 539,
+  "holdout_groups": 132
+}

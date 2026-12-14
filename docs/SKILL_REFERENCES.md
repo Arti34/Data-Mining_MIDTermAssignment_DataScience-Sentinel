@@ -1,0 +1,3 @@
+# Skill design and reuse
+
+The nine skills are original assignment-specific files. Their organization draws on the specialized agents of https://github.com/business-science/ai-data-science-team and the decision contracts and leakage checks of https://github.com/Emily2040/data-science-agent-skills. The scikit-learn pitfalls guide https://scikit-learn.org/stable/common_pitfalls.html informs the split and pipeline design. No external skill text or code was copied. Runtime policy is the YAML configuration; Python implements the checks. To adapt to another dataset, revise the schema, target, allowed features, grouping logic and preprocessing rules before inspecting a new holdout, then write and test appropriate validation checks.

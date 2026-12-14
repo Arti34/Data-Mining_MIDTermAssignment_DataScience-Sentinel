@@ -1,0 +1,447 @@
+[
+  {
+    "agent": "plan",
+    "skill": "skills/plan/SKILL.md",
+    "skill_sha256": "39fb3da1fa85093f6bf84aa20219ea25e31fde279eb77d2216d11d03c907eb89",
+    "problem": "Precommit the task and rules.",
+    "inputs": [
+      "out"
+    ],
+    "checks_performed": [
+      "Target, prediction time, fixed metric, threshold and seed"
+    ],
+    "findings": {
+      "target": "Survived",
+      "seed": 42,
+      "primary_metric": "balanced_accuracy",
+      "holdout_folds": 5,
+      "cv_folds": 5,
+      "threshold": 0.5,
+      "numeric": [
+        "Age",
+        "SibSp",
+        "Parch",
+        "Fare",
+        "FamilySize",
+        "IsAlone"
+      ],
+      "categorical": [
+        "Pclass",
+        "Sex",
+        "Embarked"
+      ],
+      "forbidden": [
+        "Survived",
+        "Alive",
+        "PassengerId",
+        "Name",
+        "Ticket",
+        "Cabin",
+        "Boat",
+        "Body",
+        "Home.dest"
+      ]
+    },
+    "decision": "GO",
+    "risks": [],
+    "next_actions": [
+      "Pass approved output to the next agent."
+    ],
+    "artifacts": [
+      "plan.json"
+    ],
+    "seconds": 0.001
+  },
+  {
+    "agent": "load",
+    "skill": "skills/load/SKILL.md",
+    "skill_sha256": "f9a6d11263514f8b64a2570739a60a9e66c3fea172fb3d3e1bede52baf2d065e",
+    "problem": "Validate the raw dataset without fitting anything.",
+    "inputs": [
+      "path",
+      "out"
+    ],
+    "checks_performed": [
+      "Schema, uniqueness, labels, ranges, categories, source hash"
+    ],
+    "findings": {
+      "rows": 891,
+      "columns": [
+        "PassengerId",
+        "Survived",
+        "Pclass",
+        "Name",
+        "Sex",
+        "Age",
+        "SibSp",
+        "Parch",
+        "Ticket",
+        "Fare",
+        "Cabin",
+        "Embarked"
+      ],
+      "sha256": "7d118fef8b6ccf7f81111877bc388536f7b1e498a655e3d649d19aaa010e9f6f",
+      "source": "titanic.csv",
+      "unique_ids": true
+    },
+    "decision": "GO",
+    "risks": [],
+    "next_actions": [
+      "Pass approved output to the next agent."
+    ],
+    "artifacts": [
+      "data_contract.json"
+    ],
+    "seconds": 0.01
+  },
+  {
+    "agent": "split",
+    "skill": "skills/split/SKILL.md",
+    "skill_sha256": "61bcb45a80d247c6c15ceb65146d2257b35d0928472eb5300ca1df14dd986897",
+    "problem": "Separate development and holdout, keeping linked passengers together.",
+    "inputs": [
+      "df",
+      "plan",
+      "out"
+    ],
+    "checks_performed": [
+      "Fixed first fold; disjoint row and group IDs; stratification"
+    ],
+    "findings": {
+      "development_rows": 712,
+      "holdout_rows": 179,
+      "development_positive_rate": 0.38342696629213485,
+      "holdout_positive_rate": 0.3854748603351955,
+      "row_overlap": 0,
+      "group_overlap": 0,
+      "development_groups": 539,
+      "holdout_groups": 132
+    },
+    "decision": "GO",
+    "risks": [],
+    "next_actions": [
+      "Pass approved output to the next agent."
+    ],
+    "artifacts": [
+      "split_manifest.csv",
+      "split_audit.json"
+    ],
+    "seconds": 0.367
+  },
+  {
+    "agent": "eda",
+    "skill": "skills/eda/SKILL.md",
+    "skill_sha256": "fa9ec2dc6a52f6de0e60896b46871283775b1259f3197bf3990c76bf479a9c02",
+    "problem": "Explore only the development set.",
+    "inputs": [
+      "dev",
+      "out"
+    ],
+    "checks_performed": [
+      "Development only; descriptive statistics and charts"
+    ],
+    "findings": {
+      "rows": 712,
+      "missing": {
+        "Age": 137,
+        "SibSp": 0,
+        "Parch": 0,
+        "Fare": 0,
+        "Pclass": 0,
+        "Sex": 0,
+        "Embarked": 2,
+        "Survived": 0
+      },
+      "survival_by_sex": {
+        "female": 0.7479338842975206,
+        "male": 0.19574468085106383
+      },
+      "survival_by_class": {
+        "1": 0.627906976744186,
+        "2": 0.477124183006536,
+        "3": 0.23772609819121446
+      }
+    },
+    "decision": "GO",
+    "risks": [],
+    "next_actions": [
+      "Pass approved output to the next agent."
+    ],
+    "artifacts": [
+      "eda.png",
+      "age_distribution.png",
+      "missing_values.csv",
+      "development_summary.csv"
+    ],
+    "seconds": 0.704
+  },
+  {
+    "agent": "features",
+    "skill": "skills/features/SKILL.md",
+    "skill_sha256": "e07f3eeb70be26cde387db5874d41b9b10ad91137532bdb764329f42767e6522",
+    "problem": "Build unfitted preprocessing and strict feature allowlist.",
+    "inputs": [
+      "plan"
+    ],
+    "checks_performed": [
+      "Row-wise engineered features; explicit allowlist; unfitted template"
+    ],
+    "findings": {
+      "raw_features": [
+        "Age",
+        "SibSp",
+        "Parch",
+        "Fare",
+        "Pclass",
+        "Sex",
+        "Embarked"
+      ],
+      "engineered": [
+        "FamilySize",
+        "IsAlone"
+      ],
+      "preprocessing": {
+        "imputation_numeric": "median",
+        "imputation_categorical": "most_frequent",
+        "encoding": "one_hot",
+        "scaling": "standard"
+      }
+    },
+    "decision": "GO",
+    "risks": [],
+    "next_actions": [
+      "Pass approved output to the next agent."
+    ],
+    "artifacts": [],
+    "seconds": 0.0
+  },
+  {
+    "agent": "model",
+    "skill": "skills/model/SKILL.md",
+    "skill_sha256": "ef3dc60f1d5a66063dea63e485fbfefb1053a731079326874311f4cf675ef5ae",
+    "problem": "Compare candidates on identical development-only group folds, then lock.",
+    "inputs": [
+      "dev",
+      "template",
+      "plan",
+      "out"
+    ],
+    "checks_performed": [
+      "Same group folds; all metrics; selection by precommitted metric; model frozen"
+    ],
+    "findings": {
+      "frozen": true,
+      "winner": "rf_depth8",
+      "criterion": "balanced_accuracy",
+      "threshold": 0.5,
+      "candidate_names": [
+        "dummy",
+        "logistic_C0.1",
+        "logistic_C1.0",
+        "logistic_C10.0",
+        "rf_depth4",
+        "rf_depth8",
+        "rf_depthNone"
+      ],
+      "fold_checks": [
+        {
+          "row_overlap": 0,
+          "group_overlap": 0,
+          "train_positive_rate": 0.38421052631578945,
+          "validation_positive_rate": 0.38028169014084506
+        },
+        {
+          "row_overlap": 0,
+          "group_overlap": 0,
+          "train_positive_rate": 0.3824561403508772,
+          "validation_positive_rate": 0.3873239436619718
+        },
+        {
+          "row_overlap": 0,
+          "group_overlap": 0,
+          "train_positive_rate": 0.38421052631578945,
+          "validation_positive_rate": 0.38028169014084506
+        },
+        {
+          "row_overlap": 0,
+          "group_overlap": 0,
+          "train_positive_rate": 0.3824561403508772,
+          "validation_positive_rate": 0.3873239436619718
+        },
+        {
+          "row_overlap": 0,
+          "group_overlap": 0,
+          "train_positive_rate": 0.38380281690140844,
+          "validation_positive_rate": 0.3819444444444444
+        }
+      ],
+      "cv_results_sha256": "61604f6d60c7543b969c53231dafafa5f967931bedf23c8f6d78e6ce70eb52f1"
+    },
+    "decision": "GO",
+    "risks": [],
+    "next_actions": [
+      "Pass approved output to the next agent."
+    ],
+    "artifacts": [
+      "cv_results.csv",
+      "cv_comparison.png",
+      "model_lock.json"
+    ],
+    "seconds": 6.668
+  },
+  {
+    "agent": "critic",
+    "skill": "skills/critic/SKILL.md",
+    "skill_sha256": "0fd1df29418c75e45cfdc347dd72192a0bb36ad3f8d9e44192d2f6a54d303ff6",
+    "problem": "Independent gate: stop on a failed anti-leakage or evaluation check.",
+    "inputs": [
+      "dev",
+      "template",
+      "plan",
+      "audit",
+      "lock",
+      "vault",
+      "out"
+    ],
+    "checks_performed": [
+      "rows_disjoint",
+      "groups_disjoint",
+      "stratification",
+      "cv_groups_disjoint",
+      "cv_stratification",
+      "all_cv_folds",
+      "baseline",
+      "pipeline",
+      "allowlist",
+      "holdout_unopened",
+      "model_frozen",
+      "cv_artifact_unchanged",
+      "reject_Survived",
+      "reject_Alive",
+      "reject_unknown_proxy"
+    ],
+    "findings": {
+      "decision": "GO",
+      "checks": {
+        "rows_disjoint": true,
+        "groups_disjoint": true,
+        "stratification": true,
+        "cv_groups_disjoint": true,
+        "cv_stratification": true,
+        "all_cv_folds": true,
+        "baseline": true,
+        "pipeline": true,
+        "allowlist": true,
+        "holdout_unopened": true,
+        "model_frozen": true,
+        "cv_artifact_unchanged": true,
+        "reject_Survived": true,
+        "reject_Alive": true,
+        "reject_unknown_proxy": true
+      }
+    },
+    "decision": "GO",
+    "risks": [
+      "Family and ticket grouping reduces, but cannot eliminate, all dependence."
+    ],
+    "next_actions": [
+      "Pass approved output to the next agent."
+    ],
+    "artifacts": [
+      "critic_report.json"
+    ],
+    "seconds": 0.007
+  },
+  {
+    "agent": "evaluate",
+    "skill": "skills/evaluate/SKILL.md",
+    "skill_sha256": "0e3d464f3a0c32a20a79b027db1d24e4571d2313bc8f670a6d898118c80bc6a6",
+    "problem": "Evaluate frozen winner and baseline on the one-time holdout.",
+    "inputs": [
+      "vault",
+      "approval",
+      "lock",
+      "fitted",
+      "baseline",
+      "out"
+    ],
+    "checks_performed": [
+      "Single holdout opening; fixed threshold; baseline and winner; subgroup diagnostics"
+    ],
+    "findings": {
+      "holdout_open_count": 1,
+      "metrics": [
+        {
+          "model": "dummy",
+          "accuracy": 0.6145251396648045,
+          "balanced_accuracy": 0.5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "roc_auc": 0.5
+        },
+        {
+          "model": "selected:rf_depth8",
+          "accuracy": 0.8044692737430168,
+          "balanced_accuracy": 0.7895915678524374,
+          "precision": 0.7575757575757576,
+          "recall": 0.7246376811594203,
+          "f1": 0.7407407407407407,
+          "roc_auc": 0.8435441370223979
+        }
+      ],
+      "confusion_matrix": [
+        [
+          94,
+          16
+        ],
+        [
+          19,
+          50
+        ]
+      ]
+    },
+    "decision": "GO",
+    "risks": [],
+    "next_actions": [
+      "Pass approved output to the next agent."
+    ],
+    "artifacts": [
+      "holdout_metrics.csv",
+      "confusion_matrix.png",
+      "roc_curve.png",
+      "subgroup_metrics.csv",
+      "model.joblib",
+      "evaluation.json"
+    ],
+    "seconds": 0.471
+  },
+  {
+    "agent": "report",
+    "skill": "skills/report/SKILL.md",
+    "skill_sha256": "32f3b51e115799a8d514ebec36a93fe82d8c5ddfc4bb939521aa5ef0b050321a",
+    "problem": "Write a plain English summary of the run without tuning on holdout.",
+    "inputs": [
+      "out",
+      "lock",
+      "report",
+      "audit",
+      "eda"
+    ],
+    "checks_performed": [
+      "Report matches frozen evaluation and includes caveats"
+    ],
+    "findings": {
+      "winner": "rf_depth8"
+    },
+    "decision": "GO",
+    "risks": [],
+    "next_actions": [
+      "Pass approved output to the next agent."
+    ],
+    "artifacts": [
+      "RUN_REPORT.md"
+    ],
+    "seconds": 0.001
+  }
+]
