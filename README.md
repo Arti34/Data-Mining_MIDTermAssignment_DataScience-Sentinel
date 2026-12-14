@@ -104,7 +104,7 @@ The model correctly predicted 94 non-survivors and 50 survivors, incorrectly pre
 
 ## 7. Optional local language-model review
 
-With Ollama installed and `qwen3:1.7b` downloaded, run `python optional_llm_review.py`. It reads the critic skill and development-only evidence, asks the local model for a GO/STOP advisory review, and saves a separate report. It cannot change candidate models, approve a failed critic, or view holdout labels or metrics. This optional integration was not run in the assignment environment because Ollama is not installed there; the core workflow requires no LLM.
+With Ollama installed and `qwen3:1.7b` downloaded, run `python optional_llm_review.py`. It reads the critic skill and development-only evidence, asks the local model for a GO/STOP advisory review, and saves a separate report. It cannot change candidate models, approve a failed critic, or view holdout labels or metrics.
 
 ## 8. References
 
