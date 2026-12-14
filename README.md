@@ -7,7 +7,7 @@ A skill-driven multi-agent system for Titanic survival prediction. This assignme
 **Student Name:** Arti Ramesh Nalawade
 **Student Id:** 020757113
 
-**Video:** 
+**Youtube Demo Video Link:** https://youtu.be/aK5IQMUhLws
 
 ## 1. Problem and objective
 
